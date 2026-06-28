@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties - Tambade Properties</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Tambade Properties</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <i class="fas fa-cog admin-icon" onclick="openAdminLogin()"></i>
+    </header>
+
+    <section class="search">
+        <h3>Filter Properties</h3>
+        <form id="filterForm">
+            <input type="text" id="location" placeholder="Enter Location">
+            <input type="text" id="type" placeholder="Enter Type (rent/sell)">
+            <input type="number" id="minPrice" placeholder="Min Price">
+            <input type="number" id="maxPrice" placeholder="Max Price">
+            <button type="submit">Filter</button>
+        </form>
+    </section>
+
+    <section class="listings" id="listings">
+        <!-- Properties will be loaded here -->
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Tambade Properties. All rights reserved.</p>
+    </footer>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAdminLogin()">&times;</span>
+            <h3>Admin Login</h3>
+            <form id="adminLoginForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <button id="scrollToTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>

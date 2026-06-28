@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal - Tambade Properties</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body onload="checkAdminAuth()">
+    <header>
+        <h1>Admin Portal - Tambade Properties</h1>
+        <nav>
+            <a href="index.html">Back to Home</a>
+            <button onclick="logoutAdmin()" class="logout-btn">Logout</button>
+        </nav>
+    </header>
+
+    <section class="admin-dashboard">
+        <h2>Manage Properties</h2>
+        <button onclick="openAddPropertyModal()">Add New Property</button>
+        <div id="propertyList">
+            <!-- Properties will be loaded here -->
+        </div>
+    </section>
+
+    <section class="admin-dashboard">
+        <h2>Customer Messages</h2>
+        <button onclick="loadCustomerMessages()">Refresh Messages</button>
+        <div id="messageList">
+            <!-- Messages will be loaded here -->
+        </div>
+    </section>
+
+    <section class="admin-dashboard">
+        <h2>Properties for Sale by Customers</h2>
+        <button onclick="loadSellProperties()">Refresh Properties</button>
+        <div id="sellPropertyList">
+            <!-- Sell properties will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Add/Edit Property Modal -->
+    <div id="propertyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePropertyModal()">&times;</span>
+            <h3 id="modalTitle">Add Property</h3>
+            <form id="propertyForm">
+                <input type="text" id="propTitle" placeholder="Title" required>
+                <textarea id="propDesc" placeholder="Description" required></textarea>
+                <input type="number" id="propPrice" placeholder="Price" required>
+                <input type="text" id="propLocation" placeholder="Enter Location" required>
+                <select id="propType" required>
+                    <option value="rent">Rent</option>
+                    <option value="sell">Sell</option>
+                </select>
+                <input type="file" id="propImage" accept="image/*" multiple>
+                <div id="imagePreview"></div>
+                <input type="text" id="propBrokerPhone" placeholder="Broker Phone" value="+919421374999">
+                <input type="text" id="propAdminPhone" placeholder="Admin Phone" value="+918007919990">
+                <button type="submit">Save Property</button>
+            </form>
+        </div>
+    </div>
+
+    <button id="scrollToTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>

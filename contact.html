@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Tambade Properties</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>Tambade Properties</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <i class="fas fa-cog admin-icon" onclick="openAdminLogin()"></i>
+    </header>
+
+    <section class="contact">
+        <h2>Contact Us</h2>
+        <form id="contactForm">
+            <input type="text" placeholder="Name" required>
+            <input type="email" placeholder="Email" required>
+            <textarea placeholder="Message" required></textarea>
+            <button type="submit">Send</button>
+        </form>
+        <button onclick="openSellPropertyModal()" class="sell-property-btn">Sell Your Property</button>
+        <div class="contact-info">
+            <div class="contact-card">
+                <i class="fas fa-user-tie"></i>
+                <h4>Call Broker</h4>
+                <a href="tel:+919421374999" class="phone-link">+91 942-137-4999</a>
+            </div>
+            <div class="contact-card">
+                <i class="fas fa-user-shield"></i>
+                <h4>Call Admin</h4>
+                <a href="tel:+918007919990" class="phone-link">+91 800-791-9990</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Tambade Properties. All rights reserved.</p>
+    </footer>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAdminLogin()">&times;</span>
+            <h3>Admin Login</h3>
+            <form id="adminLoginForm">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sell Property Modal -->
+    <div id="sellPropertyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSellPropertyModal()">&times;</span>
+            <h3>Sell Your Property</h3>
+            <form id="sellPropertyForm">
+                <input type="text" id="sellerName" placeholder="Your Name" required>
+                <input type="email" id="sellerEmail" placeholder="Your Email" required>
+                <input type="tel" id="sellerContact" placeholder="Your Contact Number" required>
+                <input type="text" id="propertyTitle" placeholder="Property Title" required>
+                <textarea id="propertyDesc" placeholder="Property Description" required></textarea>
+                <input type="number" id="propertyPrice" placeholder="Expected Price" required>
+                <input type="text" id="propertyLocation" placeholder="Location" required>
+                <input type="file" id="propertyImages" accept="image/*" multiple>
+                <div id="sellImagePreview"></div>
+                <button type="submit">Submit Property</button>
+            </form>
+        </div>
+    </div>
+
+    <button id="scrollToTopBtn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>
